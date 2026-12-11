@@ -1,15 +1,15 @@
 class Kat < Formula
   desc "macOS terminal UI for quitting apps and stopping processes on listening ports"
   homepage "https://github.com/pregnantboy/kat#readme"
-  version "0.1.0"
+  version "0.2.0"
   if OS.mac?
     if Hardware::CPU.arm?
-      url "https://github.com/pregnantboy/kat/releases/download/v0.1.0/kat-aarch64-apple-darwin.tar.xz"
-      sha256 "b88692bac14fa1384f9f16d4c9eef98e739aab68eef633fc0104540458096dac"
+      url "https://github.com/pregnantboy/kat/releases/download/v0.2.0/kat-aarch64-apple-darwin.tar.xz"
+      sha256 "17525fc7bb5ec07938e716294e662ec425bedd5cd5a1dd212cc53f35afdb46a8"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/pregnantboy/kat/releases/download/v0.1.0/kat-x86_64-apple-darwin.tar.xz"
-      sha256 "39dd046c0e32797bd1e14641ebef87227b31eb8303270f9e8dc82dc7a91d316b"
+      url "https://github.com/pregnantboy/kat/releases/download/v0.2.0/kat-x86_64-apple-darwin.tar.xz"
+      sha256 "d219f9009b6fa8f364699a1e098c5ee1fcace74b5b93f9493c0b2638618e0cab"
     end
   end
 
@@ -50,5 +50,23 @@ class Kat < Formula
     # Install any leftover files in pkgshare; these are probably config or
     # sample files.
     pkgshare.install(*leftover_contents) unless leftover_contents.empty?
+  end
+
+  service do
+    run [opt_bin/"kat", "ui", "--foreground"]
+    keep_alive crashed: true
+  end
+
+  def caveats
+    <<~EOS
+      To open the kat menu bar now:
+        kat ui
+
+      To keep it running at login:
+        brew services start kat
+
+      After an upgrade, restart it with:
+        brew services restart kat
+    EOS
   end
 end
